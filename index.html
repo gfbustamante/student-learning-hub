@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – StudyHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+  <div id="nav-placeholder"></div>
+
+  <div class="main-content">
+    <div id="topbar-placeholder" data-title="Dashboard"></div>
+
+    <main class="page-body">
+      <!-- Welcome Banner -->
+      <div style="background: linear-gradient(135deg, #4f46e5, #06b6d4); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px; color: #fff; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <p style="font-size: 14px; opacity: .8; margin-bottom: 4px;">Good morning, 👋</p>
+          <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 6px;">Welcome back, Alex!</h2>
+          <p style="opacity: .85; font-size: 14px;">You have 3 lessons in progress and a quiz due tomorrow. Keep it up!</p>
+          <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+            <a href="lessons.html" class="btn btn-primary" style="background: rgba(255,255,255,.2); border: 1.5px solid rgba(255,255,255,.4); backdrop-filter: blur(8px);">▶ Continue Learning</a>
+            <a href="calendar.html" class="btn btn-secondary" style="background: rgba(0,0,0,.15); border: 1.5px solid rgba(255,255,255,.25); color: #fff;">📅 View Schedule</a>
+          </div>
+        </div>
+        <div style="font-size: 80px; line-height: 1; opacity: .7;">📖</div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon purple">📚</div>
+          <div>
+            <div class="stat-value">12</div>
+            <div class="stat-label">Active Lessons</div>
+            <div class="stat-change up">↑ 2 new this week</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div>
+            <div class="stat-value">68%</div>
+            <div class="stat-label">Overall Progress</div>
+            <div class="stat-change up">↑ 5% from last week</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber">🏆</div>
+          <div>
+            <div class="stat-value">840</div>
+            <div class="stat-label">XP Points</div>
+            <div class="stat-change up">↑ 120 today</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cyan">⏱️</div>
+          <div>
+            <div class="stat-value">24h</div>
+            <div class="stat-label">Study Time</div>
+            <div class="stat-change up">↑ 3h this week</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <!-- My Courses -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📚 My Courses</div>
+              <div class="card-subtitle">Your current learning paths</div>
+            </div>
+            <a href="lessons.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+
+          <div class="course-item">
+            <div class="course-icon" style="background: rgba(79,70,229,.12);">🔢</div>
+            <div class="course-info">
+              <div class="course-name">Algebra &amp; Functions</div>
+              <div class="course-chapter">Chapter 7: Quadratic Equations</div>
+            </div>
+            <div class="course-progress-wrap">
+              <div class="course-pct">72%</div>
+              <div class="progress-bar"><div class="progress-fill" data-width="72" style="width:0"></div></div>
+            </div>
+          </div>
+
+          <div class="course-item">
+            <div class="course-icon" style="background: rgba(6,182,212,.12);">⚗️</div>
+            <div class="course-info">
+              <div class="course-name">Chemistry Basics</div>
+              <div class="course-chapter">Chapter 4: Atomic Structure</div>
+            </div>
+            <div class="course-progress-wrap">
+              <div class="course-pct">48%</div>
+              <div class="progress-bar"><div class="progress-fill cyan" data-width="48" style="width:0"></div></div>
+            </div>
+          </div>
+
+          <div class="course-item">
+            <div class="course-icon" style="background: rgba(16,185,129,.12);">🌍</div>
+            <div class="course-info">
+              <div class="course-name">World History</div>
+              <div class="course-chapter">Chapter 12: Industrial Revolution</div>
+            </div>
+            <div class="course-progress-wrap">
+              <div class="course-pct">90%</div>
+              <div class="progress-bar"><div class="progress-fill green" data-width="90" style="width:0"></div></div>
+            </div>
+          </div>
+
+          <div class="course-item">
+            <div class="course-icon" style="background: rgba(245,158,11,.12);">📝</div>
+            <div class="course-info">
+              <div class="course-name">English Literature</div>
+              <div class="course-chapter">Chapter 3: Shakespeare's Sonnets</div>
+            </div>
+            <div class="course-progress-wrap">
+              <div class="course-pct">35%</div>
+              <div class="progress-bar"><div class="progress-fill amber" data-width="35" style="width:0"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity + Upcoming -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <!-- Upcoming Events -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📅 Upcoming Events</div>
+              <a href="calendar.html" class="btn btn-secondary btn-sm">Calendar</a>
+            </div>
+            <div class="event-list">
+              <div class="event-item">
+                <div class="event-dot purple"></div>
+                <div class="event-info">
+                  <div class="event-title">🎥 Math Tutoring Session</div>
+                  <div class="event-time">Today · 3:00 PM – 4:00 PM · Prof. Smith</div>
+                </div>
+                <span class="badge badge-purple">Soon</span>
+              </div>
+              <div class="event-item">
+                <div class="event-dot amber"></div>
+                <div class="event-info">
+                  <div class="event-title">✏️ Algebra Quiz</div>
+                  <div class="event-time">Tomorrow · Due by 11:59 PM</div>
+                </div>
+                <span class="badge badge-amber">Due</span>
+              </div>
+              <div class="event-item">
+                <div class="event-dot cyan"></div>
+                <div class="event-info">
+                  <div class="event-title">📚 Chemistry Lab</div>
+                  <div class="event-time">Fri, Apr 5 · 2:00 PM – 4:00 PM</div>
+                </div>
+                <span class="badge badge-cyan">Lab</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom: 14px;">⚡ Quick Actions</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <a href="quiz.html" class="btn btn-primary" style="justify-content: center;">✏️ Take Quiz</a>
+              <a href="tutoring.html" class="btn btn-success" style="justify-content: center;">🎥 Join Session</a>
+              <a href="materials.html" class="btn btn-secondary" style="justify-content: center;">📥 Materials</a>
+              <a href="lessons.html" class="btn btn-secondary" style="justify-content: center;">📖 Lessons</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Grid: Activity + Leaderboard + Achievements -->
+      <div class="grid-3">
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🕐 Recent Activity</div>
+          </div>
+          <div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background: rgba(79,70,229,.12);">✅</div>
+              <div>
+                <div class="activity-text">Completed <strong>Lesson 6: Derivatives</strong></div>
+                <div class="activity-time">2 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background: rgba(245,158,11,.12);">🏆</div>
+              <div>
+                <div class="activity-text">Scored <strong>92%</strong> on Physics Quiz</div>
+                <div class="activity-time">Yesterday</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background: rgba(16,185,129,.12);">📥</div>
+              <div>
+                <div class="activity-text">Downloaded <strong>Chemistry Notes Ch.4</strong></div>
+                <div class="activity-time">Yesterday</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background: rgba(6,182,212,.12);">🎥</div>
+              <div>
+                <div class="activity-text">Attended tutoring with <strong>Prof. Lee</strong></div>
+                <div class="activity-time">2 days ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background: rgba(79,70,229,.12);">📚</div>
+              <div>
+                <div class="activity-text">Started <strong>English Lit Chapter 3</strong></div>
+                <div class="activity-time">3 days ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏅 Weekly Leaderboard</div>
+            <span class="badge badge-amber">This Week</span>
+          </div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border);">
+              <span style="font-size: 20px;">🥇</span>
+              <div class="avatar" style="background: #f59e0b; color: #fff;">SK</div>
+              <div style="flex:1;"><div class="font-semibold text-sm">Sarah Kim</div><div class="text-xs text-muted">1,240 XP</div></div>
+              <div class="progress-bar" style="width:80px;"><div class="progress-fill amber" style="width:100%"></div></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); background: rgba(79,70,229,.04); border-radius: 8px; padding-left: 8px; padding-right: 8px;">
+              <span style="font-size: 20px;">🥈</span>
+              <div class="avatar" style="background: #4f46e5; color: #fff;">AJ</div>
+              <div style="flex:1;"><div class="font-semibold text-sm">Alex Johnson <span class="badge badge-purple" style="font-size:10px;">You</span></div><div class="text-xs text-muted">840 XP</div></div>
+              <div class="progress-bar" style="width:80px;"><div class="progress-fill" style="width:68%"></div></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border);">
+              <span style="font-size: 20px;">🥉</span>
+              <div class="avatar" style="background: #06b6d4; color: #fff;">MT</div>
+              <div style="flex:1;"><div class="font-semibold text-sm">Mike Torres</div><div class="text-xs text-muted">780 XP</div></div>
+              <div class="progress-bar" style="width:80px;"><div class="progress-fill cyan" style="width:63%"></div></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border);">
+              <span style="font-size: 20px;">#4</span>
+              <div class="avatar" style="background: #10b981; color: #fff;">JP</div>
+              <div style="flex:1;"><div class="font-semibold text-sm">Jane Park</div><div class="text-xs text-muted">670 XP</div></div>
+              <div class="progress-bar" style="width:80px;"><div class="progress-fill green" style="width:54%"></div></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0;">
+              <span style="font-size: 20px;">#5</span>
+              <div class="avatar" style="background: #8b5cf6; color: #fff;">CW</div>
+              <div style="flex:1;"><div class="font-semibold text-sm">Chris Wong</div><div class="text-xs text-muted">590 XP</div></div>
+              <div class="progress-bar" style="width:80px;"><div class="progress-fill" style="width:47%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏆 Achievements</div>
+            <span class="badge badge-green">8/20</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div style="text-align:center; padding: 12px; border-radius: 10px; background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.2);">
+              <div style="font-size: 28px; margin-bottom: 4px;">🌟</div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text);">First Login</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Unlocked</div>
+            </div>
+            <div style="text-align:center; padding: 12px; border-radius: 10px; background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.2);">
+              <div style="font-size: 28px; margin-bottom: 4px;">📚</div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text);">Bookworm</div>
+              <div style="font-size: 11px; color: var(--text-muted);">10 Lessons</div>
+            </div>
+            <div style="text-align:center; padding: 12px; border-radius: 10px; background: rgba(79,70,229,.08); border: 1px solid rgba(79,70,229,.2);">
+              <div style="font-size: 28px; margin-bottom: 4px;">🔥</div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text);">7-Day Streak</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Unlocked</div>
+            </div>
+            <div style="text-align:center; padding: 12px; border-radius: 10px; background: rgba(6,182,212,.08); border: 1px solid rgba(6,182,212,.2);">
+              <div style="font-size: 28px; margin-bottom: 4px;">💯</div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text);">Perfect Score</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Unlocked</div>
+            </div>
+            <div style="text-align:center; padding: 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); opacity: .5;">
+              <div style="font-size: 28px; margin-bottom: 4px;">🚀</div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text);">Speed Learner</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Locked</div>
+            </div>
+            <div style="text-align:center; padding: 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); opacity: .5;">
+              <div style="font-size: 28px; margin-bottom: 4px;">🎯</div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text);">Quiz Master</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Locked</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

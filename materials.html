@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materials – StudyHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+  <div id="nav-placeholder"></div>
+  <div class="main-content">
+    <div id="topbar-placeholder" data-title="Materials"></div>
+    <main class="page-body">
+
+      <!-- Filter and Upload Bar -->
+      <div class="card" style="margin-bottom: 20px; padding: 16px 20px;">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-sm" onclick="filterMaterials('all')">All</button>
+            <button class="btn btn-secondary btn-sm" onclick="filterMaterials('pdf')">📄 PDF</button>
+            <button class="btn btn-secondary btn-sm" onclick="filterMaterials('doc')">📝 Word</button>
+            <button class="btn btn-secondary btn-sm" onclick="filterMaterials('ppt')">📊 Slides</button>
+            <button class="btn btn-secondary btn-sm" onclick="filterMaterials('mp4')">🎬 Video</button>
+            <button class="btn btn-secondary btn-sm" onclick="filterMaterials('zip')">📦 Zip</button>
+          </div>
+          <div style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
+            <input type="text" id="search-materials" placeholder="🔍 Search materials…" oninput="searchMaterials(this.value)" style="padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 13px; width: 180px;">
+            <button class="btn btn-primary btn-sm" onclick="showUploadModal()">⬆ Upload</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: start;">
+
+        <!-- Materials List -->
+        <div>
+          <!-- Math -->
+          <div class="card" style="margin-bottom: 16px;">
+            <div class="card-header" style="margin-bottom: 14px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:20px;">🔢</span>
+                <div class="card-title">Mathematics</div>
+              </div>
+              <span class="badge badge-purple">6 files</span>
+            </div>
+            <div id="materials-math" class="materials-group" data-subject="math">
+              <div class="material-item" data-type="pdf" data-name="Algebra Notes Chapter 7">
+                <div class="file-icon pdf">📄</div>
+                <div class="material-info">
+                  <div class="material-name">Algebra Notes — Chapter 7: Quadratic Equations</div>
+                  <div class="material-meta">PDF · 2.4 MB · Added Apr 1, 2026 · By Prof. Smith</div>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="previewMaterial('Algebra Notes Ch.7')">👁 Preview</button>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMaterial('Algebra Notes Chapter 7.pdf')">⬇ Download</button>
+                </div>
+              </div>
+              <div class="material-item" data-type="ppt" data-name="Calculus Derivatives Slides">
+                <div class="file-icon ppt">📊</div>
+                <div class="material-info">
+                  <div class="material-name">Calculus: Derivatives — Lecture Slides</div>
+                  <div class="material-meta">PowerPoint · 5.1 MB · Added Mar 28, 2026 · By Prof. Smith</div>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="previewMaterial('Calculus Slides')">👁 Preview</button>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMaterial('Calculus Derivatives Slides.pptx')">⬇ Download</button>
+                </div>
+              </div>
+              <div class="material-item" data-type="pdf" data-name="Trigonometry Formula Sheet">
+                <div class="file-icon pdf">📄</div>
+                <div class="material-info">
+                  <div class="material-name">Trigonometry Formula Sheet</div>
+                  <div class="material-meta">PDF · 0.8 MB · Added Mar 25, 2026 · By Prof. Smith</div>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="previewMaterial('Trig Formula Sheet')">👁 Preview</button>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMaterial('Trigonometry Formula Sheet.pdf')">⬇ Download</button>
+                </div>
+              </div>
+              <div class="material-item" data-type="doc" data-name="Algebra Practice Problems">
+                <div class="file-icon doc">📝</div>
+                <div class="material-info">
+                  <div class="material-name">Algebra Practice Problems Set 3</div>
+                  <div class="material-meta">Word Doc · 1.2 MB · Added Mar 20, 2026</div>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="previewMaterial('Practice Problems')">👁 Preview</button>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMaterial('Algebra Practice Problems Set 3.docx')">⬇ Download</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Science -->
+          <div class="card" style="margin-bottom: 16px;">
+            <div class="card-header" style="margin-bottom: 14px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:20px;">🔬</span>
+                <div class="card-title">Science</div>
+              </div>
+              <span class="badge badge-cyan">5 files</span>
+            </div>
+            <div data-subject="science">
+              <div class="material-item" data-type="pdf" data-name="Chemistry Atomic Structure Notes">
+                <div class="file-icon pdf">📄</div>
+                <div class="material-info">
+                  <div class="material-name">Chemistry — Atomic Structure Notes</div>
+                  <div class="material-meta">PDF · 3.1 MB · Added Apr 2, 2026 · By Dr. Lee</div>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="previewMaterial('Chemistry Notes')">👁 Preview</button>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMaterial('Chemistry Atomic Structure Notes.pdf')">⬇ Download</button>
+                </div>
+              </div>
+              <div class="material-item" data-type="mp4" data-name="Physics Electricity Video">
+                <div class="file-icon mp4">🎬</div>
+                <div class="material-info">
+                  <div class="material-name">Physics: Electricity &amp; Circuits — Video Lecture</div>
+                  <div class="material-meta">MP4 · 145 MB · Added Mar 30, 2026 · By Dr. Lee</div>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="previewMaterial('Physics Video')">▶ Watch</button>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMaterial('Physics Electricity Video.mp4')">⬇ Download</button>
+                </div>
+              </div>
+              <div class="material-item" data-type="zip" data-name="Lab Report Templates">
+                <div class="file-icon zip">📦</div>
+                <div class="material-info">
+                  <div class="material-name">Lab Report Templates &amp; Examples</div>
+                  <div class="material-meta">ZIP · 8.4 MB · Added Mar 22, 2026 · By Dr. Lee</div>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="previewMaterial('Lab Templates')">👁 Preview</button>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMaterial('Lab Report Templates.zip')">⬇ Download</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- History & English -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom: 14px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:20px;">📚</span>
+                <div class="card-title">History &amp; English</div>
+              </div>
+              <span class="badge badge-green">4 files</span>
+            </div>
+            <div data-subject="humanities">
+              <div class="material-item" data-type="pdf" data-name="Industrial Revolution Notes">
+                <div class="file-icon pdf">📄</div>
+                <div class="material-info">
+                  <div class="material-name">Industrial Revolution — Comprehensive Notes</div>
+                  <div class="material-meta">PDF · 2.8 MB · Added Apr 1, 2026 · By Mr. Kim</div>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="previewMaterial('History Notes')">👁 Preview</button>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMaterial('Industrial Revolution Notes.pdf')">⬇ Download</button>
+                </div>
+              </div>
+              <div class="material-item" data-type="doc" data-name="Shakespeare Sonnets Analysis">
+                <div class="file-icon doc">📝</div>
+                <div class="material-info">
+                  <div class="material-name">Shakespeare's Sonnets — Literary Analysis Guide</div>
+                  <div class="material-meta">Word Doc · 1.5 MB · Added Mar 18, 2026 · By Ms. Clark</div>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="previewMaterial('Sonnets Analysis')">👁 Preview</button>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMaterial('Shakespeare Sonnets Analysis.docx')">⬇ Download</button>
+                </div>
+              </div>
+              <div class="material-item" data-type="ppt" data-name="History Timeline Slides">
+                <div class="file-icon ppt">📊</div>
+                <div class="material-info">
+                  <div class="material-name">World History — Timeline Presentation</div>
+                  <div class="material-meta">PowerPoint · 7.2 MB · Added Mar 15, 2026 · By Mr. Kim</div>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="previewMaterial('History Timeline')">👁 Preview</button>
+                  <button class="btn btn-primary btn-sm" onclick="downloadMaterial('History Timeline Slides.pptx')">⬇ Download</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+
+          <!-- Storage -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom: 14px;">💾 Storage</div>
+            <div style="font-size: 28px; font-weight: 700; color: var(--text);">178 MB</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">of 500 MB used</div>
+            <div class="progress-bar"><div class="progress-fill" data-width="36" style="width:0;"></div></div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 8px; text-align: right;">36% used</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 12px;">322 MB remaining</div>
+          </div>
+
+          <!-- Stats -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom: 14px;">📊 Stats</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;color:var(--text-muted);">📄 PDF files</span>
+                <span class="badge badge-red">5</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;color:var(--text-muted);">📝 Word docs</span>
+                <span class="badge badge-purple">3</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;color:var(--text-muted);">📊 Presentations</span>
+                <span class="badge badge-amber">3</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;color:var(--text-muted);">🎬 Videos</span>
+                <span class="badge badge-cyan">1</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;color:var(--text-muted);">📦 Archives</span>
+                <span class="badge badge-green">1</span>
+              </div>
+              <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;font-weight:600;">Total</span>
+                <span class="badge badge-gray">13 files</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Downloads -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom: 14px;">⬇ Recent Downloads</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);">
+                <span>📄</span><span>Chemistry Notes Ch.4</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);">
+                <span>📊</span><span>Calculus Slides</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);">
+                <span>📄</span><span>Trig Formula Sheet</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Upload Modal -->
+      <div id="upload-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:500; align-items:center; justify-content:center; padding: 16px;">
+        <div style="background:var(--bg-card);border-radius:16px;padding:28px;width:100%;max-width:420px;box-shadow:var(--shadow-lg);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+            <h3 style="font-size:16px;font-weight:700;">⬆ Upload Material</h3>
+            <button onclick="closeUpload()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-muted);">✕</button>
+          </div>
+          <div style="border:2px dashed var(--border);border-radius:12px;padding:32px;text-align:center;margin-bottom:16px;cursor:pointer;" onclick="document.getElementById('file-input').click()" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+            <div style="font-size:40px;margin-bottom:8px;">📤</div>
+            <p style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;">Drop files here or click to browse</p>
+            <p style="font-size:12px;color:var(--text-muted);">Supports PDF, DOCX, PPTX, MP4, ZIP up to 200 MB</p>
+            <input type="file" id="file-input" style="display:none;" multiple onchange="handleFileSelect(this)">
+          </div>
+          <div id="file-list" style="margin-bottom:16px;"></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px;">Subject</label>
+              <select style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;">
+                <option>Mathematics</option>
+                <option>Chemistry</option>
+                <option>Physics</option>
+                <option>History</option>
+                <option>English</option>
+              </select>
+            </div>
+            <button onclick="confirmUpload()" class="btn btn-primary w-full" style="justify-content:center;">Upload Files</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+function filterMaterials(type) {
+  document.querySelectorAll('.material-item').forEach(item => {
+    if (type === 'all' || item.dataset.type === type) {
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+function searchMaterials(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('.material-item').forEach(item => {
+    const name = item.dataset.name.toLowerCase();
+    item.style.display = name.includes(q) ? '' : 'none';
+  });
+}
+
+function downloadMaterial(filename) {
+  showToast(`⬇ Downloading "${filename}"…`, 'success');
+  // Simulate download progress
+  setTimeout(() => showToast(`✅ "${filename}" downloaded!`, 'success'), 1500);
+}
+
+function previewMaterial(name) {
+  showToast(`👁 Opening preview: ${name}`, 'info');
+}
+
+function showUploadModal() {
+  document.getElementById('upload-modal').style.display = 'flex';
+}
+
+function closeUpload() {
+  document.getElementById('upload-modal').style.display = 'none';
+  document.getElementById('file-list').innerHTML = '';
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function renderFileEntry(name, size) {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px;background:var(--bg);border-radius:6px;margin-bottom:4px;font-size:13px;';
+  const icon = document.createElement('span');
+  icon.textContent = '📎';
+  const nameSpan = document.createElement('span');
+  nameSpan.style.cssText = 'flex:1;overflow:hidden;text-overflow:ellipsis;';
+  nameSpan.textContent = name;
+  const sizeSpan = document.createElement('span');
+  sizeSpan.style.color = 'var(--text-muted)';
+  sizeSpan.textContent = size;
+  row.appendChild(icon);
+  row.appendChild(nameSpan);
+  row.appendChild(sizeSpan);
+  return row;
+}
+
+function handleFileSelect(input) {
+  const list = document.getElementById('file-list');
+  list.innerHTML = '';
+  Array.from(input.files).forEach(f => {
+    list.appendChild(renderFileEntry(f.name, `${(f.size/1024/1024).toFixed(1)} MB`));
+  });
+}
+
+function handleDrop(event) {
+  event.preventDefault();
+  const files = event.dataTransfer.files;
+  // Can't directly set files, but show feedback
+  showToast(`${files.length} file(s) ready to upload`, 'info');
+  const list = document.getElementById('file-list');
+  list.innerHTML = '';
+  Array.from(files).forEach(f => {
+    list.appendChild(renderFileEntry(f.name, `${(f.size/1024/1024).toFixed(1)} MB`));
+  });
+}
+
+function confirmUpload() {
+  const list = document.getElementById('file-list');
+  if (!list.innerHTML.trim()) {
+    showToast('Please select files to upload', 'warning');
+    return;
+  }
+  showToast('⬆ Uploading files…', 'info');
+  setTimeout(() => {
+    showToast('✅ Files uploaded successfully!', 'success');
+    closeUpload();
+  }, 1500);
+}
+</script>
+</body>
+</html>
