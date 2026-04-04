@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Tutoring – StudyHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+  <div id="nav-placeholder"></div>
+  <div class="main-content">
+    <div id="topbar-placeholder" data-title="Live Tutoring"></div>
+    <main class="page-body">
+
+      <!-- Active Session Banner -->
+      <div id="session-banner" style="display:none; background: linear-gradient(135deg, #059669, #10b981); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; color: #fff; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:10px;height:10px;background:#fff;border-radius:50%;animation:pulse 1s infinite;"></div>
+          <strong>Session in progress with Prof. Smith</strong>
+          <span style="opacity:.85;font-size:14px;">Math — Calculus</span>
+        </div>
+        <button onclick="endSession()" class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:1.5px solid rgba(255,255,255,.4);">End Session</button>
+      </div>
+      <style>@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}</style>
+
+      <!-- Grid: Video Room + Chat -->
+      <div style="display: grid; grid-template-columns: 1fr 320px; gap: 20px; margin-bottom: 24px;" id="session-area">
+        <!-- Video Room -->
+        <div class="video-room" id="video-room" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:8px;height:8px;background:var(--success);border-radius:50%;"></div>
+              <span style="color:rgba(255,255,255,.8);font-size:14px;">Live Session — Math: Calculus</span>
+            </div>
+            <span id="session-timer" style="color:rgba(255,255,255,.6);font-size:13px;">00:00</span>
+          </div>
+          <div class="video-grid">
+            <div class="video-feed main">
+              <div class="video-placeholder">
+                <div class="avatar-big">PS</div>
+                <p style="font-size:13px;">Prof. Smith</p>
+              </div>
+              <div class="video-label">Prof. Smith (Tutor)</div>
+            </div>
+            <div class="video-feed self">
+              <div class="video-placeholder">
+                <div class="avatar-big" style="background:#06b6d4;">AJ</div>
+                <p style="font-size:13px;">You</p>
+              </div>
+              <div class="video-label">Alex (You)</div>
+            </div>
+          </div>
+          <div class="video-controls">
+            <button class="ctrl-btn mic" id="mic-btn" onclick="toggleMic()" title="Toggle Mic">🎤</button>
+            <button class="ctrl-btn cam" id="cam-btn" onclick="toggleCam()" title="Toggle Camera">📷</button>
+            <button class="ctrl-btn screen" onclick="shareScreen()" title="Share Screen">🖥️</button>
+            <button class="ctrl-btn end" onclick="endSession()" title="End Call">📵</button>
+          </div>
+        </div>
+
+        <!-- Chat -->
+        <div class="card" id="chat-card" style="display:flex;flex-direction:column;max-height:500px;">
+          <div class="card-header" style="margin-bottom:12px;flex-shrink:0;">
+            <div class="card-title">💬 Session Chat</div>
+          </div>
+          <div id="chat-messages" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;min-height:200px;">
+            <div style="text-align:center;color:var(--text-muted);font-size:12px;padding:8px 0;">Join a session to start chatting</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-shrink:0;">
+            <input type="text" id="chat-input" placeholder="Type a message…" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:13px;" onkeydown="if(event.key==='Enter')sendChat()">
+            <button onclick="sendChat()" class="btn btn-primary btn-sm">Send</button>
+          </div>
+        </div>
+
+        <!-- Pre-session placeholder (shown when not in session) -->
+        <div class="card" id="pre-session-card" style="grid-column:1/2;">
+          <div style="text-align:center;padding:40px 20px;">
+            <div style="font-size:64px;margin-bottom:16px;">🎥</div>
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Ready to learn live?</h3>
+            <p style="color:var(--text-muted);font-size:14px;max-width:360px;margin:0 auto 20px;line-height:1.6;">Join a scheduled tutoring session or book a new one with one of our expert tutors below.</p>
+            <a href="calendar.html" class="btn btn-secondary">📅 View Schedule</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tutors Grid -->
+      <div style="margin-bottom: 20px;">
+        <div class="card-header" style="margin-bottom: 16px;">
+          <h2 style="font-size: 18px; font-weight: 700; color: var(--text);">👨‍🏫 Available Tutors</h2>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="filterTutors('all')">All</button>
+            <button class="btn btn-secondary btn-sm" onclick="filterTutors('online')">🟢 Online</button>
+          </div>
+        </div>
+        <div class="tutor-grid">
+
+          <div class="tutor-card" data-status="online">
+            <div class="tutor-avatar" style="background: linear-gradient(135deg, #4f46e5, #7c3aed);">PS</div>
+            <div class="tutor-name">Prof. Sarah Smith</div>
+            <div class="tutor-subject">Mathematics · Calculus, Algebra</div>
+            <div class="tutor-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-num">4.9 (87 reviews)</span>
+            </div>
+            <div class="tutor-status">
+              <span class="status-dot online"></span>
+              <span style="color:var(--success)">Available Now</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Next: Today 3:00 PM</div>
+            <div style="display:flex;gap:8px;width:100%;">
+              <button onclick="joinSession('Prof. Smith','Mathematics')" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">🎥 Join</button>
+              <button onclick="bookTutor('Prof. Smith')" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;">📅 Book</button>
+            </div>
+          </div>
+
+          <div class="tutor-card" data-status="online">
+            <div class="tutor-avatar" style="background: linear-gradient(135deg, #06b6d4, #0284c7);">ML</div>
+            <div class="tutor-name">Dr. Michael Lee</div>
+            <div class="tutor-subject">Physics &amp; Chemistry</div>
+            <div class="tutor-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-num">4.8 (63 reviews)</span>
+            </div>
+            <div class="tutor-status">
+              <span class="status-dot online"></span>
+              <span style="color:var(--success)">Available Now</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Next: Today 5:00 PM</div>
+            <div style="display:flex;gap:8px;width:100%;">
+              <button onclick="joinSession('Dr. Lee','Physics')" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">🎥 Join</button>
+              <button onclick="bookTutor('Dr. Lee')" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;">📅 Book</button>
+            </div>
+          </div>
+
+          <div class="tutor-card" data-status="busy">
+            <div class="tutor-avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">JC</div>
+            <div class="tutor-name">Ms. Jennifer Clark</div>
+            <div class="tutor-subject">English &amp; Literature</div>
+            <div class="tutor-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.7 (42 reviews)</span>
+            </div>
+            <div class="tutor-status">
+              <span class="status-dot busy"></span>
+              <span style="color:var(--warning)">In Session</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Next: Tomorrow 2:00 PM</div>
+            <div style="display:flex;gap:8px;width:100%;">
+              <button class="btn btn-secondary btn-sm" disabled style="flex:1;justify-content:center;opacity:.6;">Busy</button>
+              <button onclick="bookTutor('Ms. Clark')" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;">📅 Book</button>
+            </div>
+          </div>
+
+          <div class="tutor-card" data-status="online">
+            <div class="tutor-avatar" style="background: linear-gradient(135deg, #059669, #10b981);">RK</div>
+            <div class="tutor-name">Mr. Robert Kim</div>
+            <div class="tutor-subject">History &amp; Social Studies</div>
+            <div class="tutor-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-num">4.9 (55 reviews)</span>
+            </div>
+            <div class="tutor-status">
+              <span class="status-dot online"></span>
+              <span style="color:var(--success)">Available Now</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Next: Fri 1:00 PM</div>
+            <div style="display:flex;gap:8px;width:100%;">
+              <button onclick="joinSession('Mr. Kim','History')" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">🎥 Join</button>
+              <button onclick="bookTutor('Mr. Kim')" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;">📅 Book</button>
+            </div>
+          </div>
+
+          <div class="tutor-card" data-status="offline">
+            <div class="tutor-avatar" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">AP</div>
+            <div class="tutor-name">Dr. Anna Patel</div>
+            <div class="tutor-subject">Biology &amp; Environmental Science</div>
+            <div class="tutor-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.6 (38 reviews)</span>
+            </div>
+            <div class="tutor-status">
+              <span class="status-dot offline"></span>
+              <span style="color:var(--text-muted)">Offline</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Next: Mon 10:00 AM</div>
+            <div style="display:flex;gap:8px;width:100%;">
+              <button class="btn btn-secondary btn-sm" disabled style="flex:1;justify-content:center;opacity:.6;">Offline</button>
+              <button onclick="bookTutor('Dr. Patel')" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;">📅 Book</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Book Modal -->
+<div id="book-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:var(--bg-card);border-radius:16px;padding:28px;width:100%;max-width:400px;box-shadow:var(--shadow-lg);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <h3 style="font-size:16px;font-weight:700;">📅 Book Session</h3>
+      <button onclick="closeBook()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-muted);">✕</button>
+    </div>
+    <p id="book-tutor-name" style="font-size:14px;color:var(--text-muted);margin-bottom:16px;"></p>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px;">Date</label>
+        <input type="date" id="book-date" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;">
+      </div>
+      <div>
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px;">Time</label>
+        <select id="book-time" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;">
+          <option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+          <option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+          <option>4:00 PM</option><option>5:00 PM</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:5px;">Topic / Notes</label>
+        <textarea placeholder="What do you need help with?" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;resize:vertical;min-height:80px;"></textarea>
+      </div>
+      <button onclick="confirmBook()" class="btn btn-primary w-full" style="justify-content:center;">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+let sessionTimerInterval = null;
+let sessionSeconds = 0;
+let micOn = true, camOn = true;
+
+function joinSession(tutorName, subject) {
+  document.getElementById('pre-session-card').style.display = 'none';
+  document.getElementById('video-room').style.display = 'block';
+  document.getElementById('session-banner').style.display = 'flex';
+
+  addChatMessage('System', `Session started with ${tutorName} — ${subject}`, 'system');
+
+  sessionSeconds = 0;
+  if (sessionTimerInterval) clearInterval(sessionTimerInterval);
+  sessionTimerInterval = setInterval(() => {
+    sessionSeconds++;
+    const m = String(Math.floor(sessionSeconds/60)).padStart(2,'0');
+    const s = String(sessionSeconds%60).padStart(2,'0');
+    document.getElementById('session-timer').textContent = `${m}:${s}`;
+  }, 1000);
+
+  setTimeout(() => addChatMessage(tutorName, 'Hello! Ready to start? Let\'s begin with a quick review.', 'tutor'), 1500);
+  showToast(`🎥 Joined session with ${tutorName}`, 'success');
+}
+
+function endSession() {
+  clearInterval(sessionTimerInterval);
+  document.getElementById('video-room').style.display = 'none';
+  document.getElementById('pre-session-card').style.display = 'block';
+  document.getElementById('session-banner').style.display = 'none';
+  showToast('Session ended. Great work today!', 'info');
+}
+
+function toggleMic() {
+  micOn = !micOn;
+  document.getElementById('mic-btn').textContent = micOn ? '🎤' : '🔇';
+  document.getElementById('mic-btn').style.background = micOn ? 'rgba(255,255,255,.15)' : 'var(--danger)';
+}
+
+function toggleCam() {
+  camOn = !camOn;
+  document.getElementById('cam-btn').textContent = camOn ? '📷' : '🚫';
+  document.getElementById('cam-btn').style.background = camOn ? 'rgba(255,255,255,.15)' : 'var(--danger)';
+}
+
+function shareScreen() { showToast('Screen sharing started', 'success'); }
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function addChatMessage(sender, text, type) {
+  const msgs = document.getElementById('chat-messages');
+  const isYou = type === 'you';
+  const isSystem = type === 'system';
+  const div = document.createElement('div');
+  div.style.cssText = `display:flex;flex-direction:column;align-items:${isYou?'flex-end':'flex-start'};`;
+  if (isSystem) {
+    const span = document.createElement('span');
+    span.style.cssText = 'font-size:11px;color:var(--text-muted);text-align:center;width:100%;padding:4px 0;';
+    span.textContent = text;
+    div.appendChild(span);
+  } else {
+    const label = document.createElement('span');
+    label.style.cssText = 'font-size:11px;color:var(--text-muted);margin-bottom:2px;';
+    label.textContent = sender;
+    const bubble = document.createElement('div');
+    bubble.style.cssText = `background:${isYou?'var(--primary)':'var(--bg)'};color:${isYou?'#fff':'var(--text)'};padding:8px 12px;border-radius:${isYou?'12px 12px 4px 12px':'12px 12px 12px 4px'};font-size:13px;max-width:220px;line-height:1.4;`;
+    bubble.textContent = text;
+    div.appendChild(label);
+    div.appendChild(bubble);
+  }
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addChatMessage('You', msg, 'you');
+  input.value = '';
+  // Simulate tutor reply
+  setTimeout(() => {
+    const replies = [
+      'Great question! Let me explain that.',
+      'That\'s correct! Well done.',
+      'Let\'s work through this step by step.',
+      'Good thinking! Now try the next part.',
+      'Exactly right! Keep going.',
+    ];
+    addChatMessage('Tutor', replies[Math.floor(Math.random() * replies.length)], 'tutor');
+  }, 1200);
+}
+
+function bookTutor(name) {
+  document.getElementById('book-tutor-name').textContent = `Booking session with ${name}`;
+  document.getElementById('book-modal').style.display = 'flex';
+}
+
+function closeBook() {
+  document.getElementById('book-modal').style.display = 'none';
+}
+
+function confirmBook() {
+  showToast('📅 Session booked successfully!', 'success');
+  closeBook();
+}
+
+function filterTutors(filter) {
+  document.querySelectorAll('.tutor-card').forEach(card => {
+    if (filter === 'all' || card.dataset.status === filter) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>

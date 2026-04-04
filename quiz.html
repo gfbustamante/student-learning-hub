@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizzes – StudyHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+  <div id="nav-placeholder"></div>
+  <div class="main-content">
+    <div id="topbar-placeholder" data-title="Quizzes"></div>
+    <main class="page-body">
+
+      <!-- Quiz List -->
+      <div id="quiz-list-section">
+        <div style="margin-bottom: 20px;">
+          <h2 style="font-size: 20px; font-weight: 700; color: var(--text);">📝 Available Quizzes</h2>
+          <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Test your knowledge and track your progress with interactive quizzes.</p>
+        </div>
+        <div class="grid-3" id="quiz-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Active Quiz -->
+      <div id="quiz-active-section" style="display:none;">
+        <div class="quiz-container">
+          <div class="quiz-header">
+            <div class="quiz-progress-info">
+              <span id="quiz-progress-text">Question 1 of 8</span>
+              <span id="quiz-score-text">Score: 0/8</span>
+            </div>
+            <div class="progress-bar" style="height: 10px; background: rgba(255,255,255,.2);">
+              <div id="quiz-progress-fill" class="progress-fill" style="width: 0; background: rgba(255,255,255,.8);"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; opacity: .8;">
+              <span>Keep going! 🚀</span>
+              <button onclick="backToList()" style="background:rgba(255,255,255,.2); border:none; color:#fff; padding:2px 10px; border-radius:20px; cursor:pointer; font-size:12px;">✕ Exit</button>
+            </div>
+          </div>
+
+          <div class="quiz-question-card">
+            <p id="question-text" class="question-text">Question text here</p>
+            <div class="options-list" id="options-list">
+              <!-- Options rendered by JS -->
+            </div>
+            <div id="explanation-box" style="display:none; margin-top:16px; padding:12px 14px; background: rgba(79,70,229,.06); border: 1px solid rgba(79,70,229,.2); border-radius: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.5;"></div>
+          </div>
+
+          <div class="quiz-actions">
+            <button onclick="backToList()" class="btn btn-secondary">← Back</button>
+            <button id="next-btn" onclick="nextQuestion()" class="btn btn-primary" disabled>Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result -->
+      <div id="quiz-result-section" style="display:none;">
+        <div class="quiz-container">
+          <div class="quiz-result-card">
+            <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 24px; color: var(--text);">🎯 Quiz Complete!</h2>
+
+            <div class="result-circle" id="result-circle" style="--pct: 0deg;">
+              <div class="result-circle-inner">
+                <div class="result-score" id="result-score">0</div>
+                <div class="result-total" id="result-total">/8</div>
+              </div>
+            </div>
+
+            <div style="font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 8px;" id="result-pct">0%</div>
+            <div id="result-msg" style="font-size: 15px; font-weight: 600; margin-bottom: 8px;"></div>
+            <div id="result-xp" style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px;"></div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 24px;">
+              <div style="background: var(--bg); border-radius: 10px; padding: 14px; text-align:center;">
+                <div style="font-size: 22px; margin-bottom: 4px;">⏱️</div>
+                <div style="font-size: 13px; color: var(--text-muted);">Time</div>
+                <div style="font-size: 16px; font-weight: 700;" id="result-time">—</div>
+              </div>
+              <div style="background: var(--bg); border-radius: 10px; padding: 14px; text-align:center;">
+                <div style="font-size: 22px; margin-bottom: 4px;">✅</div>
+                <div style="font-size: 13px; color: var(--text-muted);">Correct</div>
+                <div style="font-size: 16px; font-weight: 700;" id="result-correct">—</div>
+              </div>
+              <div style="background: var(--bg); border-radius: 10px; padding: 14px; text-align:center;">
+                <div style="font-size: 22px; margin-bottom: 4px;">🎯</div>
+                <div style="font-size: 13px; color: var(--text-muted);">Accuracy</div>
+                <div style="font-size: 16px; font-weight: 700;" id="result-accuracy">—</div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <button onclick="retryQuiz()" class="btn btn-primary btn-lg">🔄 Try Again</button>
+              <button onclick="backToList()" class="btn btn-secondary btn-lg">📋 All Quizzes</button>
+              <a href="lessons.html" class="btn btn-secondary btn-lg">📚 Study More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script src="js/quiz.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderQuizList();
+});
+
+// Override showResult to add timing
+const _origShowResult = showResult;
+let quizStartTime = null;
+
+const _origStartQuiz = startQuiz;
+// Patch startQuiz
+window.startQuiz = function(id) {
+  quizStartTime = Date.now();
+  _origStartQuiz(id);
+};
+
+window.showResult = function() {
+  _origShowResult();
+  const elapsed = Math.round((Date.now() - quizStartTime) / 1000);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  const questions = QUESTIONS[currentQuiz];
+  document.getElementById('result-time').textContent = `${mins}m ${secs}s`;
+  document.getElementById('result-correct').textContent = `${score}/${questions.length}`;
+  document.getElementById('result-accuracy').textContent = Math.round((score / questions.length) * 100) + '%';
+};
+</script>
+</body>
+</html>

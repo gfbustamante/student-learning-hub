@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lessons – StudyHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+  <div id="nav-placeholder"></div>
+  <div class="main-content">
+    <div id="topbar-placeholder" data-title="Lessons"></div>
+    <main class="page-body">
+
+      <!-- Filter Bar -->
+      <div class="card" style="margin-bottom: 20px; padding: 16px 20px;">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-sm" id="filter-all" onclick="filterLessons('all')">All</button>
+            <button class="btn btn-secondary btn-sm" id="filter-math" onclick="filterLessons('math')">📐 Math</button>
+            <button class="btn btn-secondary btn-sm" id="filter-science" onclick="filterLessons('science')">🔬 Science</button>
+            <button class="btn btn-secondary btn-sm" id="filter-history" onclick="filterLessons('history')">🌍 History</button>
+            <button class="btn btn-secondary btn-sm" id="filter-english" onclick="filterLessons('english')">📝 English</button>
+          </div>
+          <div style="margin-left: auto; display: flex; gap: 8px;">
+            <select class="btn btn-secondary btn-sm" onchange="sortLessons(this.value)" aria-label="Sort lessons" style="cursor:pointer;">
+              <option value="newest">Newest</option>
+              <option value="popular">Most Popular</option>
+              <option value="progress">By Progress</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Lesson -->
+      <div class="card" style="margin-bottom: 24px; padding: 0; overflow: hidden;">
+        <div style="display: grid; grid-template-columns: 1fr 2fr; min-height: 220px;">
+          <div style="background: linear-gradient(135deg, #4f46e5, #7c3aed); display: flex; align-items: center; justify-content: center; font-size: 80px; padding: 24px;">🔢</div>
+          <div style="padding: 28px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span class="badge badge-purple">Featured</span>
+              <span class="badge badge-amber">New</span>
+            </div>
+            <h2 style="font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 8px;">Calculus: Introduction to Derivatives</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px; line-height: 1.6;">Master the fundamental concept of derivatives — from first principles to the power rule. Includes interactive examples and real-world applications in physics and economics.</p>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <div class="lesson-meta" style="display:flex; gap:12px;">
+                <span>⏱️ 45 min</span>
+                <span>📊 Intermediate</span>
+                <span>⭐ 4.9 (124 reviews)</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 16px;">
+              <a href="#lesson-modal" class="btn btn-primary" onclick="openLesson('Calculus: Introduction to Derivatives')">▶ Start Lesson</a>
+              <button class="btn btn-secondary" onclick="bookmarkLesson(this)">🔖 Bookmark</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson Grid -->
+      <div class="grid-auto" id="lesson-grid">
+
+        <div class="lesson-card" data-subject="math">
+          <div class="lesson-thumb" style="background: linear-gradient(135deg, #4f46e5, #7c3aed);">
+            <div class="lesson-thumb-inner">🔢</div>
+            <span class="duration">32 min</span>
+            <button class="play-btn" aria-label="Play">▶</button>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-subject">Mathematics</div>
+            <div class="lesson-title">Algebra: Quadratic Equations</div>
+            <div class="lesson-desc">Learn to solve quadratic equations using the quadratic formula, factoring, and completing the square.</div>
+            <div class="lesson-meta">
+              <span>⭐ 4.8</span>
+              <span>📊 Beginner</span>
+              <span>👁️ 2.4k views</span>
+            </div>
+          </div>
+          <div class="lesson-footer">
+            <div>
+              <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Progress: 72%</div>
+              <div class="progress-bar" style="width:120px;"><div class="progress-fill" data-width="72" style="width:0"></div></div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openLesson('Algebra: Quadratic Equations')">Continue</button>
+          </div>
+        </div>
+
+        <div class="lesson-card" data-subject="science">
+          <div class="lesson-thumb" style="background: linear-gradient(135deg, #06b6d4, #0284c7);">
+            <div class="lesson-thumb-inner">⚗️</div>
+            <span class="duration">28 min</span>
+            <button class="play-btn" aria-label="Play">▶</button>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-subject">Chemistry</div>
+            <div class="lesson-title">Atomic Structure &amp; Periodic Table</div>
+            <div class="lesson-desc">Explore the structure of atoms, electron configurations, and patterns across the periodic table.</div>
+            <div class="lesson-meta">
+              <span>⭐ 4.7</span>
+              <span>📊 Intermediate</span>
+              <span>👁️ 1.8k views</span>
+            </div>
+          </div>
+          <div class="lesson-footer">
+            <div>
+              <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Progress: 48%</div>
+              <div class="progress-bar" style="width:120px;"><div class="progress-fill cyan" data-width="48" style="width:0"></div></div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openLesson('Atomic Structure')">Continue</button>
+          </div>
+        </div>
+
+        <div class="lesson-card" data-subject="history">
+          <div class="lesson-thumb" style="background: linear-gradient(135deg, #059669, #10b981);">
+            <div class="lesson-thumb-inner">🌍</div>
+            <span class="duration">40 min</span>
+            <button class="play-btn" aria-label="Play">▶</button>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-subject">History</div>
+            <div class="lesson-title">Industrial Revolution</div>
+            <div class="lesson-desc">Discover how the Industrial Revolution transformed society, economy, and technology in the 18th–19th centuries.</div>
+            <div class="lesson-meta">
+              <span>⭐ 4.9</span>
+              <span>📊 Beginner</span>
+              <span>👁️ 3.1k views</span>
+            </div>
+          </div>
+          <div class="lesson-footer">
+            <div>
+              <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Progress: 90%</div>
+              <div class="progress-bar" style="width:120px;"><div class="progress-fill green" data-width="90" style="width:0"></div></div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openLesson('Industrial Revolution')">Continue</button>
+          </div>
+        </div>
+
+        <div class="lesson-card" data-subject="english">
+          <div class="lesson-thumb" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+            <div class="lesson-thumb-inner">📝</div>
+            <span class="duration">25 min</span>
+            <button class="play-btn" aria-label="Play">▶</button>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-subject">English</div>
+            <div class="lesson-title">Shakespeare's Sonnets</div>
+            <div class="lesson-desc">Analyze the structure, themes, and literary devices in Shakespeare's most celebrated sonnets.</div>
+            <div class="lesson-meta">
+              <span>⭐ 4.6</span>
+              <span>📊 Intermediate</span>
+              <span>👁️ 1.2k views</span>
+            </div>
+          </div>
+          <div class="lesson-footer">
+            <div>
+              <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Progress: 35%</div>
+              <div class="progress-bar" style="width:120px;"><div class="progress-fill amber" data-width="35" style="width:0"></div></div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openLesson('Shakespeare Sonnets')">Continue</button>
+          </div>
+        </div>
+
+        <div class="lesson-card" data-subject="science">
+          <div class="lesson-thumb" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">
+            <div class="lesson-thumb-inner">⚡</div>
+            <span class="duration">35 min</span>
+            <button class="play-btn" aria-label="Play">▶</button>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-subject">Physics</div>
+            <div class="lesson-title">Electricity &amp; Circuits</div>
+            <div class="lesson-desc">Understand Ohm's Law, series and parallel circuits, and how to calculate voltage, current, and resistance.</div>
+            <div class="lesson-meta">
+              <span>⭐ 4.8</span>
+              <span>📊 Intermediate</span>
+              <span>👁️ 2.0k views</span>
+            </div>
+          </div>
+          <div class="lesson-footer">
+            <div>
+              <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Progress: 0%</div>
+              <div class="progress-bar" style="width:120px;"><div class="progress-fill" data-width="0" style="width:0"></div></div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="openLesson('Electricity and Circuits')">Start</button>
+          </div>
+        </div>
+
+        <div class="lesson-card" data-subject="math">
+          <div class="lesson-thumb" style="background: linear-gradient(135deg, #ec4899, #be185d);">
+            <div class="lesson-thumb-inner">📐</div>
+            <span class="duration">30 min</span>
+            <button class="play-btn" aria-label="Play">▶</button>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-subject">Mathematics</div>
+            <div class="lesson-title">Trigonometry Fundamentals</div>
+            <div class="lesson-desc">Master sine, cosine, tangent and solve right triangles using trigonometric ratios and identities.</div>
+            <div class="lesson-meta">
+              <span>⭐ 4.5</span>
+              <span>📊 Beginner</span>
+              <span>👁️ 1.7k views</span>
+            </div>
+          </div>
+          <div class="lesson-footer">
+            <div>
+              <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Progress: 0%</div>
+              <div class="progress-bar" style="width:120px;"><div class="progress-fill" data-width="0" style="width:0"></div></div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="openLesson('Trigonometry Fundamentals')">Start</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Lesson Detail Modal -->
+      <div id="lesson-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:500; overflow-y:auto; padding: 24px;" onclick="if(event.target===this)closeLessonModal()">
+        <div style="background:var(--bg-card); border-radius: 16px; max-width: 800px; margin: 0 auto; overflow: hidden; box-shadow: var(--shadow-lg);">
+          <div style="background: linear-gradient(135deg, #4f46e5, #06b6d4); padding: 28px; color: #fff; position: relative;">
+            <button onclick="closeLessonModal()" style="position:absolute;top:16px;right:16px;background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;">✕</button>
+            <div style="font-size: 48px; margin-bottom: 12px;">🔢</div>
+            <h2 id="modal-title" style="font-size: 22px; font-weight: 700; margin-bottom: 8px;">Lesson Title</h2>
+            <div style="display: flex; gap: 12px; font-size: 13px; opacity: .9; flex-wrap: wrap;">
+              <span>⏱️ 45 min</span><span>📊 Intermediate</span><span>👥 Prof. Smith</span>
+            </div>
+          </div>
+
+          <div style="padding: 24px;" data-tabs>
+            <div class="tabs">
+              <button class="tab-btn active">📖 Content</button>
+              <button class="tab-btn">💻 Examples</button>
+              <button class="tab-btn">❓ Practice</button>
+            </div>
+
+            <div class="tab-panel active">
+              <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Learning Objectives</h3>
+              <ul style="list-style: disc; padding-left: 20px; color: var(--text-muted); font-size: 14px; line-height: 2;">
+                <li>Understand the concept of limits and instantaneous rate of change</li>
+                <li>Apply the power rule, product rule, and chain rule</li>
+                <li>Solve real-world optimization problems</li>
+                <li>Graph functions using derivative analysis</li>
+              </ul>
+
+              <h3 style="font-size: 16px; font-weight: 600; margin: 20px 0 12px;">Lesson Content</h3>
+              <div style="background: var(--bg); border-radius: 10px; padding: 16px; margin-bottom: 16px; border-left: 4px solid var(--primary);">
+                <h4 style="font-weight: 600; margin-bottom: 8px;">1. What is a Derivative?</h4>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">A derivative represents the rate of change of a function at any given point. Geometrically, it's the slope of the tangent line to the curve at that point. We write it as <em>f'(x)</em> or <em>dy/dx</em>.</p>
+              </div>
+              <div style="background: var(--bg); border-radius: 10px; padding: 16px; margin-bottom: 16px; border-left: 4px solid var(--secondary);">
+                <h4 style="font-weight: 600; margin-bottom: 8px;">2. The Power Rule</h4>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">The most fundamental rule: if <em>f(x) = xⁿ</em>, then <em>f'(x) = n·xⁿ⁻¹</em>. This applies to all real-number exponents.</p>
+              </div>
+
+              <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="markComplete()">✅ Mark as Complete</button>
+                <a href="quiz.html" class="btn btn-secondary">✏️ Take Quiz</a>
+              </div>
+            </div>
+
+            <div class="tab-panel">
+              <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 16px;">Interactive Examples</h3>
+
+              <div style="background: var(--bg); border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+                <p style="font-weight: 600; margin-bottom: 8px; font-size: 14px;">Example 1: Find the derivative of f(x) = x³ + 2x² – 5x + 1</p>
+                <div class="code-block">
+                  <div class="code-header"><span class="code-lang">Solution</span><button class="btn btn-secondary btn-sm" onclick="copyCode(this)">📋 Copy</button></div>
+                  <pre>f(x)  = x³ + 2x² - 5x + 1
+f'(x) = 3x² + 4x - 5
+
+Using power rule on each term:
+  d/dx(x³)  = 3x²
+  d/dx(2x²) = 4x
+  d/dx(-5x) = -5
+  d/dx(1)   = 0  (constant rule)</pre>
+                </div>
+              </div>
+
+              <div style="background: var(--bg); border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+                <p style="font-weight: 600; margin-bottom: 8px; font-size: 14px;">Example 2: Chain Rule — Find f'(x) for f(x) = (3x² + 1)⁴</p>
+                <div class="code-block">
+                  <div class="code-header"><span class="code-lang">Solution</span><button class="btn btn-secondary btn-sm" onclick="copyCode(this)">📋 Copy</button></div>
+                  <pre>Let u = 3x² + 1, so f = u⁴
+
+Chain Rule: f'(x) = 4u³ · u'
+  u'   = 6x
+  f'(x) = 4(3x² + 1)³ · 6x
+  f'(x) = 24x(3x² + 1)³</pre>
+                </div>
+              </div>
+
+              <div style="background: rgba(16,185,129,.06); border: 1px solid rgba(16,185,129,.2); border-radius: 10px; padding: 16px;">
+                <h4 style="font-weight: 600; color: var(--success); margin-bottom: 8px;">🧪 Try It Yourself</h4>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">Find the derivative of: <strong>g(x) = 5x⁴ – 3x² + 7</strong></p>
+                <div style="display: flex; gap: 8px;">
+                  <input type="text" id="practice-input" placeholder="Enter your answer…" style="flex:1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--text); font-size: 14px;">
+                  <button class="btn btn-success" onclick="checkAnswer()">Check</button>
+                </div>
+                <div id="answer-feedback" style="margin-top: 10px; font-size: 13px;"></div>
+              </div>
+            </div>
+
+            <div class="tab-panel">
+              <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Quick Practice Questions</h3>
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="background: var(--bg); padding: 16px; border-radius: 10px;">
+                  <p style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">1. What is the derivative of f(x) = x⁵?</p>
+                  <div style="display: flex; flex-direction: column; gap: 6px;" id="q1">
+                    <button onclick="selectPractice(this,'wrong')" style="text-align:left;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg-card);cursor:pointer;font-size:13px;">A. 5x⁴ · x</button>
+                    <button onclick="selectPractice(this,'correct')" style="text-align:left;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg-card);cursor:pointer;font-size:13px;">B. 5x⁴</button>
+                    <button onclick="selectPractice(this,'wrong')" style="text-align:left;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg-card);cursor:pointer;font-size:13px;">C. x⁴</button>
+                    <button onclick="selectPractice(this,'wrong')" style="text-align:left;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg-card);cursor:pointer;font-size:13px;">D. 4x⁵</button>
+                  </div>
+                </div>
+                <a href="quiz.html" class="btn btn-primary" style="text-align:center; justify-content:center;">Take Full Quiz →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+function openLesson(title) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('lesson-modal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closeLessonModal() {
+  document.getElementById('lesson-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+function markComplete() {
+  showToast('🎉 Lesson marked as complete! +50 XP earned', 'success');
+  closeLessonModal();
+}
+function bookmarkLesson(btn) {
+  btn.textContent = btn.textContent.includes('🔖') ? '✅ Bookmarked' : '🔖 Bookmark';
+  showToast('Lesson bookmarked!', 'success');
+}
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.textContent).then(() => showToast('Code copied!', 'success'));
+}
+function checkAnswer() {
+  const val = document.getElementById('practice-input').value.trim().toLowerCase().replace(/\s/g,'');
+  const feedback = document.getElementById('answer-feedback');
+  const correct = val.includes('20x') && val.includes('6x');
+  feedback.innerHTML = correct
+    ? '<span style="color:var(--success)">✅ Correct! g\'(x) = 20x³ – 6x</span>'
+    : '<span style="color:var(--danger)">❌ Not quite. Hint: apply the power rule to each term.</span>';
+}
+function selectPractice(btn, type) {
+  const container = btn.parentElement;
+  container.querySelectorAll('button').forEach(b => { b.style.borderColor = 'var(--border)'; b.style.background = 'var(--bg-card)'; });
+  if (type === 'correct') {
+    btn.style.borderColor = 'var(--success)';
+    btn.style.background = 'rgba(16,185,129,.08)';
+    showToast('✅ Correct! Great job!', 'success');
+  } else {
+    btn.style.borderColor = 'var(--danger)';
+    btn.style.background = 'rgba(239,68,68,.08)';
+    showToast('❌ Not quite. Try again!', 'error');
+  }
+}
+function filterLessons(subject) {
+  document.querySelectorAll('[id^="filter-"]').forEach(btn => btn.className = 'btn btn-secondary btn-sm');
+  document.getElementById('filter-' + subject).className = 'btn btn-primary btn-sm';
+  document.querySelectorAll('#lesson-grid .lesson-card').forEach(card => {
+    if (subject === 'all' || card.dataset.subject === subject) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+function sortLessons(order) {
+  showToast('Sorted by: ' + order, 'info');
+}
+</script>
+</body>
+</html>
